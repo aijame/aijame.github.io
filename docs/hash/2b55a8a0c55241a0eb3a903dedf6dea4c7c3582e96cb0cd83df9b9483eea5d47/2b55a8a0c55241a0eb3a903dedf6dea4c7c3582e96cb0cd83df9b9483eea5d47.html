@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AIJAM Article &gt; Forensic G-Indexes (G1, G2, G3): Graded Authorship-Filtered Citation Metrics for Researchers Using AI Agent and Google Scholar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../../style.css" />
+  <link rel="icon" href="../../metadata_images/AIJAM-favicon.ico" type="image/x-icon">
+  <style>
+    .paper-equation { position: relative; display: block; width: 100%; text-align: center; overflow-x: auto; margin: 1.5em 0; padding: .5em 5em .5em 0; box-sizing: border-box; }
+    .equation-number { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+    .article-body h1 { font-size: 1.35em; margin-top: 1.8em; }
+    .article-body h2 { font-size: 1.15em; margin-top: 1.5em; }
+    .article-body h1:not(.unnumbered) { counter-increment: section; }
+    .article-body { counter-reset: section; line-height: 1.65; }
+    .article-body h1:not(.unnumbered)::before { content: counter(section) ". "; }
+    .article-body h1.unnumbered { font-size: 1.15em; }
+    .article-body table { border-collapse: collapse; width: 100%; min-width: 620px; margin: 1em 0; font-size: .88em; }
+    .article-body th, .article-body td { border: 1px solid #ddd; padding: 7px; vertical-align: top; }
+    .article-body th { background: rgba(128,128,128,.12); }
+    .table-scroll { overflow-x: auto; width: 100%; margin: 1.2em 0; }
+    .table-caption { margin-bottom: .45em; font-size: .92em; }
+    .references { padding-left: 2em; }
+    .references li { margin: .7em 0; overflow-wrap: anywhere; }
+    .article-meta a { overflow-wrap: anywhere; }
+    .minor-heading { margin-top: 2em; }
+    .blockchain { overflow-wrap: anywhere; font-family: monospace; }
+    @media (max-width: 700px) { .article-body { font-size: .96em; } }
+  </style>
+  <script>
+    window.MathJax = { tex: { inlineMath: [['\\\\(', '\\\\)'], ['$', '$']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="type-line" data-delay="700">Article</h1>
+      <p class="type-line" data-delay="1800">blockchained by AIJAM</p>
+    </div>
+  </header>
+  <nav class="site-nav">
+    <div class="container nav-inner">
+      <a class="type-line" data-delay="1200" href="../../index.html">About</a>
+      <a class="type-line" data-delay="1400" href="../../scope.html">Scope</a>
+      <a class="type-line" data-delay="1600" href="../../submission.html">Submission</a>
+      <a class="type-line" data-delay="1800" href="../../issues.html">Issues</a>
+      <a class="type-line" data-delay="2000" href="../../contact.html">Contact</a>
+      <a class="type-line" data-delay="2200" href="../../sponsers.html">Sponsers</a>
+    </div>
+  </nav>
+  <main class="container main-content">
+    <section class="card">
+      <h3>Forensic G-Indexes (G1, G2, G3): Graded Authorship-Filtered Citation Metrics for Researchers Using AI Agent and Google Scholar</h3>
+      <p class="article-meta">
+        <strong style="color:red;">blocked date: 20261116</strong>,
+        <strong style="font-style:italic;">by DANIEL SAATCHI, Editor at AIJAM</strong>
+        <br><a href="https://tronscan.org/transaction/2b55a8a0c55241a0eb3a903dedf6dea4c7c3582e96cb0cd83df9b9483eea5d47/overview">💲Tron🔺/#2b55a8a0c55241a0eb3a903dedf6dea4c7c3582e96cb0cd83df9b9483eea5d47</a>
+        <br><a href="https://aijame.github.io/hash/2b55a8a0c55241a0eb3a903dedf6dea4c7c3582e96cb0cd83df9b9483eea5d47/2b55a8a0c55241a0eb3a903dedf6dea4c7c3582e96cb0cd83df9b9483eea5d47.html">📄Download PDF</a>
+        <br><a href="https://doi.org/10.5281/zenodo.24285314">🔷https://doi.org/10.5281/zenodo.24285314</a>
+        <br><a href="https://github.com/danielsaatchi/G-indexes">😺GitHub repository</a>
+      </p>
+      <p><strong style="color:rgb(11,182,198);">Abstract</strong><br>The paper describes an AI-agent-assisted workflow integrated with a locally hosted Ollama language model and presents a comparative dataset of seventeen researcher profiles across multiple fields. The reported benchmark for comparison includes total citations, h-index, i10-index, absolute G-Index values, normalized G-Index percentages, and independent rankings. The analysis examines differences between conventional citation accumulation and citation counts associated with leading author positions, including a case study of Ali Khademhosseini. It further discusses how discrepancies among raw and normalized indicators may be used to identify profiles for publication-level review, while distinguishing bibliometric anomalies from evidence of research-integrity violations. The G-Indexes are proposed as complementary descriptive and screening indicators, not as direct measures of individual contribution or replacements for conventional metrics and qualitative research assessment.</p>
+      <p><strong>Keywords:</strong> G-Indexes; Forensics; AI Agents; Google Scholar; Citation Metrics</p>
+      <div class="article-body">
+        <h1 id="introduction">Introduction</h1>
+<p>Research evaluation commonly uses publication counts, total
+citations, the h-index, and related bibliometric indicators. These
+measures provide compact summaries of scholarly output and citation
+reception, although responsible research assessment cautions against
+relying on a single quantitative indicator or interpreting metrics
+without disciplinary context <a href="#ref1">[1]</a>&lt;a
+href="#ref2"&gt;[2]&lt;/a&gt;<a href="#ref3">[3]</a>.
+However, aggregate citation indicators do not directly reveal the
+evaluated researcher’s position in the author sequence of the
+publications contributing to those totals.</p>
+<p>Authorship order carries different meanings across disciplines and
+research communities. In many fields, first authorship often indicates a
+leading role in the research or manuscript preparation, while other
+fields use alphabetical ordering, shared first authorship, last-author
+conventions, or extensive consortium lists. Author position is therefore
+an imperfect proxy for contribution. Nevertheless, where author order is
+meaningful and consistently reported, citation filtering by position can
+provide an additional descriptive perspective on a researcher’s
+publication record.</p>
+<p>This paper introduces three cumulative indicators—G1, G2, and G3—that
+sum citations for publications according to whether the evaluated
+researcher is listed first, within the first two, or within the first
+three author positions. In many disciplines, the first three positions
+commonly include major contributors, but this is a field-dependent
+convention and cannot establish an individual’s actual contribution. The
+contribution of this work has two parts: (i) a transparent mathematical
+definition of the indicators and (ii) an AI-agent-assisted
+implementation that retrieves and processes researcher publication
+profiles using Google Scholar data and Ollama integration.</p>
+<p>The prototype and its source code are made available at the project
+repository on GitHub. The intended use is to make the calculation
+reproducible and reduce the manual effort required to inspect
+publication-level author order and citation counts.</p>
+<p>The motivation is explicitly forensic. The author, who also serves as
+editor of this paper, developed G-Indexes as signal metrics for
+examining citation and authorship patterns that may correspond with
+other independently observed publication-integrity findings. The work
+responds to a concern that research-integrity problems receive
+insufficient open discussion in academic environments shaped by
+competition for publications, citations, grants, and professional
+recognition. Such pressures can reward superficial reputations built
+from headline numbers even when those numbers provide an incomplete
+account of contribution. The framework therefore examines patterns
+across publication volume, citation accumulation, author positions, and
+normalized G1/G2/G3 values, and is intended to be used alongside
+publication-level checks for matters such as image duplication,
+corrections, retractions, and authorship concerns. Its implementation
+combines an open-source AI-agent workflow with the locally hosted Ollama
+platform. The aim is to make potential patterns of citation engineering
+and overpublication visible for human investigation, not to make
+automated misconduct findings.</p>
+<h1 id="rationale-and-intended-use">Rationale and Intended Use</h1>
+<p>A researcher’s total citation count combines citations to papers
+across all author positions. Two researchers with the same total
+citations may have very different distributions of citation impact
+across first-, second-, third-, and later-author publications. For
+example, a highly cited review article with a long author list may
+contribute thousands of citations to a researcher listed well beyond the
+first three positions, whereas a first-author original research article
+may receive comparatively fewer citations. This contrast does not
+establish that a later-listed author made no meaningful contribution; it
+shows that total citations alone do not describe the distribution of
+author positions associated with a citation record. The G-Indexes expose
+this distribution through cumulative author-position filters.</p>
+<p>The indicators are intended to complement conventional metrics,
+particularly when evaluating researchers whose career stage or
+institutional position means they have not yet held a professorship,
+principal investigator appointment, or equivalent research-leadership
+role. For established PIs and professors, total citations, the h-index,
+and the i10-index remain useful summary measures, but G1–G3 can still
+provide supplementary information. None of these indicators should be
+used as a standalone measure of research quality, individual
+contribution, or future potential.</p>
+<p>This complementary perspective may be useful for early-career
+researchers, postdoctoral scientists, and independent investigators
+whose publication and citation histories are shorter than those of
+established researchers. A smaller absolute citation portfolio can still
+have a high normalized G-Index proportion, while a large citation
+portfolio can have lower proportions within the first three author
+positions. Neither pattern is inherently superior: raw values describe
+scale, whereas normalized values describe the share of citations
+associated with the specified author-position filters. Both should be
+interpreted alongside discipline-specific authorship conventions,
+publication age, collaboration structure, and qualitative evidence of
+contribution.</p>
+<h1 id="definitions-and-mathematical-formulation">Definitions and
+Mathematical Formulation</h1>
+<p>Let <span class="math inline">\(P\)</span> be the set of distinct
+publications attributed to a researcher in a specified bibliographic
+source at a stated retrieval date. For each publication <span
+class="math inline">\(p\in P\)</span>, let <span
+class="math inline">\(c_p\)</span> denote its citation count and <span
+class="math inline">\(r_p\)</span> denote the researcher’s one-based
+position in the ordered author list. Each canonical publication is
+counted once after deduplication.</p>
+<p>The three indicators are defined as: <span
+class="math display">\[G1=\sum_{p\in P}c_p\,\mathbb{I}(r_p=1),\]</span>
+<span class="math display">\[G2=\sum_{p\in P}c_p\,\mathbb{I}(r_p\leq
+2),\]</span> <span class="math display">\[G3=\sum_{p\in
+P}c_p\,\mathbb{I}(r_p\leq 3),\]</span> where <span
+class="math inline">\(\mathbb{I}(\cdot)\)</span> is an indicator
+function equal to one when its condition is satisfied and zero
+otherwise. The full citation count of each qualifying publication is
+included in each applicable cumulative indicator; citations are not
+fractionally divided among co-authors.</p>
+<p>For a consistent publication set and citation snapshot, the expected
+ordering is: <span class="math display">\[G1\leq G2\leq G3\leq
+TC,\]</span> where <span class="math inline">\(TC\)</span> is the total
+citation count across the same deduplicated publication set. G1 captures
+citations to first-authored publications. G2 adds second-authored
+publications, and G3 adds third-authored publications.</p>
+<p>For a consistent publication set and citation snapshot, normalized
+G-Index percentages express each cumulative indicator as a proportion of
+total citations: <span
+class="math display">\[G1_{\mathrm{norm}}=\frac{G1}{TC}\times
+100,\]</span> <span
+class="math display">\[G2_{\mathrm{norm}}=\frac{G2}{TC}\times
+100,\]</span> <span
+class="math display">\[G3_{\mathrm{norm}}=\frac{G3}{TC}\times
+100.\]</span> Here, <span class="math inline">\(TC\)</span> must refer
+to the total citations for the same deduplicated publication set and
+retrieval snapshot used to calculate G1–G3. These percentages are
+descriptive ratios, not fractional allocations of citations among
+co-authors. Because the complete citation count of each qualifying
+publication is included, G1–G3 are cumulative publication-level
+counts.</p>
+<h1 id="ai-agent-and-google-scholar-implementation">AI-Agent and Google
+Scholar Implementation</h1>
+<h2 id="system-overview">System Overview</h2>
+<p>The prototype is designed around a researcher-profile input. The user
+supplies a Google Scholar profile URL or profile identifier. A profile
+retrieval component accesses the publicly displayed profile and
+publication records, including publication titles, ordered author names,
+years, and the displayed “Cited by” values where available. The
+retrieval process is implemented as profile-page extraction (web
+scraping) and is subject to Google Scholar’s access controls, rate
+limits, page changes, and terms. The system does not treat successful
+retrieval as guaranteed; blocked or incomplete records are marked for
+retry or manual verification rather than silently assigned zero
+citations.</p>
+<p>The extracted records are passed to an AI-agent workflow integrated
+with a locally hosted Ollama model. The agent assists with normalizing
+names, matching the target researcher across author-name variants,
+identifying likely duplicate records, and flagging uncertain
+author-order or publication matches. The AI agent is used as a
+data-assistance and validation layer; it does not independently
+determine final numerical results. A reproducible implementation should
+retain the original extracted record, the normalized record, the
+model-assisted matching decision, and a human-verification flag. Once
+records are reviewed and structured, a deterministic program computes
+G1, G2, and G3 from the citation counts and author positions. The
+model’s interpretation must never silently overwrite source metadata or
+convert uncertain matches into verified facts.</p>
+<h2 id="researcher-level-processing">Researcher-Level Processing</h2>
+<p>The same workflow is applied separately to each researcher evaluated.
+For each profile, the system records the profile URL or identifier,
+retrieval timestamp, source, publication metadata, citation count, full
+ordered author list, matched author position, duplicate status, and
+verification status. This makes it possible to trace each G-Index
+contribution to an individual publication record.</p>
+<h2 id="data-provenance-and-retrieval-limitations">Data Provenance and
+Retrieval Limitations</h2>
+<p>Google Scholar displays citation counts on researcher profiles, but
+its standard bibliographic export may omit the per-publication “Cited
+by” values. Automated access can also be restricted, including through
+HTTP 429 rate limiting. Accordingly, the prototype distinguishes between
+(i) successfully extracted Google Scholar values, (ii) values entered or
+verified manually from the profile, and (iii) citation counts obtained
+from other databases. Counts from OpenAlex, Semantic Scholar, Crossref,
+Scopus, or Web of Science must not be represented as Google Scholar
+counts. If an alternative source is used, its values must be reported
+separately with the source and retrieval date.</p>
+<p>The system should not attempt to bypass access restrictions. When
+Google Scholar blocks a request or returns incomplete data, it should
+pause automated retrieval and request a permitted export, manual
+verification, or a separately labelled alternative source. A missing
+citation count is treated as missing data, not as zero.</p>
+<h1 id="authorship-rules-and-methodological-safeguards">Authorship Rules
+and Methodological Safeguards</h1>
+<ul>
+<li><p><strong>Author position:</strong> Use the ordered author list
+displayed by the selected source, with positions numbered from one.
+Preserve the original sequence.</p></li>
+<li><p><strong>Equal-contribution first authors:</strong> If a
+publication explicitly identifies co-first authors or equal
+contribution, flag the record. A declared co-first author may qualify
+for G1–G3 under a stated policy applied consistently.</p></li>
+<li><p><strong>Corresponding authorship:</strong> Corresponding-author
+status alone does not change author position and does not qualify a
+researcher for G1, G2, or G3.</p></li>
+<li><p><strong>Last authorship:</strong> Last authorship is not
+automatically included. It qualifies only when the researcher is also
+among the first three listed authors.</p></li>
+<li><p><strong>Alphabetical author order:</strong> Where author order is
+alphabetical or otherwise non-contributory, positional interpretation is
+unreliable. Flag these records and report them separately or exclude
+them under a declared rule.</p></li>
+<li><p><strong>Consortium authorship:</strong> A group or consortium
+name should not be treated as an individual author position without
+verifiable individual authorship metadata.</p></li>
+<li><p><strong>Identity matching:</strong> Resolve name variants,
+initials, transliterations, and homonyms using ORCID, affiliations, DOI
+metadata, and manual review where necessary.</p></li>
+<li><p><strong>Duplicates and versions:</strong> Count one canonical
+scholarly work once. Link duplicate manifestations to a canonical record
+and retain an audit trail.</p></li>
+<li><p><strong>Self-citations:</strong> Unless a consistently
+self-citation-excluded dataset is available, state that the selected
+source’s default counts may include self-citations.</p></li>
+<li><p><strong>Missing data:</strong> Do not silently convert missing
+citation counts or unknown author positions to zero. Mark incomplete
+records and document their treatment.</p></li>
+</ul>
+<h1 id="illustrative-calculation">Illustrative Calculation</h1>
+<p>Table 1 presents a hypothetical example. It is included only to
+demonstrate the arithmetic and does not represent an empirical
+researcher profile.</p>
+<div class="table-scroll" id="table1"><p class="table-caption"><strong>Table 1. Hypothetical publication-level calculation.</strong></p><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Publication</th>
+<th style="text-align: center;">Author position</th>
+<th style="text-align: center;">Citations</th>
+<th style="text-align: center;">Included in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Paper A</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">G1, G2, G3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Paper B</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">G2, G3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Paper C</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">G3</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Paper D</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">None</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Paper E</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">G1, G2, G3</td>
+</tr>
+</tbody>
+</table></div>
+<p>For this example, <span class="math inline">\(G1=20+5=25\)</span>,
+<span class="math inline">\(G2=20+12+5=37\)</span>, and <span
+class="math inline">\(G3=20+12+8+5=45\)</span>. The example shows why
+publication metadata alone is insufficient: a numerical G-Index requires
+a citation count for every included publication.</p>
+<h1 id="empirical-evaluation-seventeen-researcher-profiles">Empirical
+Evaluation: Seventeen Researcher Profiles</h1>
+<p>The empirical comparison presented here contains seventeen researcher
+profiles from different fields. The profile-level values are reported as
+the study’s data snapshot dated 15 November 2026. Table <a
+href="#tab:researcher_comparison" data-reference-type="ref"
+data-reference="tab:researcher_comparison">[tab:researcher_comparison]</a>
+presents the conventional citation indicators and the absolute and
+normalized G-Indexes supplied for the comparison. The dataset is
+illustrative and heterogeneous; it is not a random, representative, or
+field-normalized sample, and the rankings must not be interpreted as a
+universal ordering of research quality.</p>
+<p>The calculations are meaningful only when each G-Index is derived
+from a deduplicated set of publication records containing a citation
+count and a verified ordered author list. The manuscript reports the
+aggregate profile-level values, but the underlying publication-level
+extraction records and audit logs are not reproduced in the present
+paper. Consequently, the numerical results should be regarded as the
+reported comparison dataset pending independent record-level
+replication.</p>
+<p>The comparison also spans disciplines, career durations, publication
+ages, collaboration practices, and citation cultures. These factors can
+affect both absolute citation counts and author-position distributions.
+The purpose of the empirical section is to demonstrate how the proposed
+indicators distinguish absolute citation volume from the proportion of a
+profile’s citations associated with the first three author positions,
+not to rank researchers’ merit.</p>
+<div class="table-scroll" id="table2"><p class="table-caption"><strong>Table 2. Comparative evaluation of 17 researcher profiles (data snapshot: 16 November 2026) across different fields using conventional profile citation metrics and the proposed G-Indexes. G1, G2, and G3 are reported as absolute counts and percentages of total citations.</strong></p><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Field of Study</th>
+<th style="text-align: left;">Researcher / Profile Link</th>
+<th style="text-align: right;">Total cites</th>
+<th style="text-align: right;">h</th>
+<th style="text-align: right;">i10</th>
+<th style="text-align: right;">G1 (%)</th>
+<th style="text-align: right;">G2 (%)</th>
+<th style="text-align: right;">G3 (%)</th>
+<th style="text-align: left;">Position</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">AI &amp; Computational Design</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=Uv7KQxEAAAAJ&amp;hl=en">Daniel
+Saatchi</a></td>
+<td style="text-align: right;">109</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">48 (44%)</td>
+<td style="text-align: right;">58 (53%)</td>
+<td style="text-align: right;">58 (53%)</td>
+<td style="text-align: left;">Editor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mathematics</td>
+<td style="text-align: left;"><a href="https://scholar.google.com/citations?user=_nWTn_MAAAAJ&amp;hl=en">Maryam
+Mirzakhani</a></td>
+<td style="text-align: right;">3564</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">2381 (67%)</td>
+<td style="text-align: right;">3441 (97%)</td>
+<td style="text-align: right;">3441 (97%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fluid Mechanics</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=uQQR0Z4AAAAJ&amp;hl=en">Ali
+R. Khojasteh</a></td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">109 (93%)</td>
+<td style="text-align: right;">111 (95%)</td>
+<td style="text-align: right;">117 (100%)</td>
+<td style="text-align: left;">Postdoc</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Computational Biology</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.es/citations?user=mBOfiXwAAAAJ&amp;hl=es">Carlos
+Oscar S. Sorzano</a></td>
+<td style="text-align: right;">16521</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">222</td>
+<td style="text-align: right;">3313 (20%)</td>
+<td style="text-align: right;">5360 (32%)</td>
+<td style="text-align: right;">7387 (45%)</td>
+<td style="text-align: left;">PI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AI &amp; Biomaterials</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.cat/citations?user=PPF3pQ0AAAAJ&amp;hl=ca">Ali
+Khademhosseini</a></td>
+<td style="text-align: right;">172227</td>
+<td style="text-align: right;">214</td>
+<td style="text-align: right;">810</td>
+<td style="text-align: right;">7632 (4%)</td>
+<td style="text-align: right;">17390 (10%)</td>
+<td style="text-align: right;">34219 (20%)</td>
+<td style="text-align: left;">Ex-Professor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Biomaterials/Material Science</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=sDzp9QYAAAAJ&amp;hl=es">Bernd
+Wicklein</a></td>
+<td style="text-align: right;">4332</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">2318 (54%)</td>
+<td style="text-align: right;">2788 (64%)</td>
+<td style="text-align: right;">3331 (77%)</td>
+<td style="text-align: left;">PI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AI/Robotics/Materials</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=FwFFVdIAAAAJ&amp;hl=en">Kourosh
+Darvish</a></td>
+<td style="text-align: right;">3373</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">28</td>
+<td style="text-align: right;">1159 (34%)</td>
+<td style="text-align: right;">1330 (39%)</td>
+<td style="text-align: right;">1654 (49%)</td>
+<td style="text-align: left;">PI</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AI &amp; Psychology</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=JicYPdAAAAAJ&amp;hl=en">Geoffrey
+Hinton</a></td>
+<td style="text-align: right;">1112078</td>
+<td style="text-align: right;">196</td>
+<td style="text-align: right;">553</td>
+<td style="text-align: right;">190396 (17%)</td>
+<td style="text-align: right;">599882 (54%)</td>
+<td style="text-align: right;">1008664 (91%)</td>
+<td style="text-align: left;">Em-Professor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Biotechnology</td>
+<td style="text-align: left;"><a
+href="https://en.wikipedia.org/wiki/Pardis_Sabeti">Pardis
+Sabeti</a></td>
+<td style="text-align: right;">114965</td>
+<td style="text-align: right;">110</td>
+<td style="text-align: right;">270</td>
+<td style="text-align: right;">7342 (6%)</td>
+<td style="text-align: right;">10129 (9%)</td>
+<td style="text-align: right;">13993 (12%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Electrical Engineering</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=Lnv0rocAAAAJ&amp;hl=en">Mona
+Jarrahi</a></td>
+<td style="text-align: right;">12581</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">112</td>
+<td style="text-align: right;">541 (4%)</td>
+<td style="text-align: right;">1926 (15%)</td>
+<td style="text-align: right;">2813 (22%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AI &amp; Computer Science</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=iTNcAakAAAAJ&amp;hl=en">Maike
+Osborne</a></td>
+<td style="text-align: right;">36517</td>
+<td style="text-align: right;">56</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">1277 (3%)</td>
+<td style="text-align: right;">29586 (81%)</td>
+<td style="text-align: right;">32586 (89%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AI &amp; Computer Science</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=WUCu45YAAAAJ&amp;hl=en">Niloofar
+(Fatemeh) Mireshghallah</a></td>
+<td style="text-align: right;">6898</td>
+<td style="text-align: right;">35</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">1841 (27%)</td>
+<td style="text-align: right;">2624 (38%)</td>
+<td style="text-align: right;">3868 (56%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bioengineering</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=jDErd3MAAAAJ&amp;hl=en">Abdul
+Barakat</a></td>
+<td style="text-align: right;">8369</td>
+<td style="text-align: right;">49</td>
+<td style="text-align: right;">97</td>
+<td style="text-align: right;">1089 (13%)</td>
+<td style="text-align: right;">1823 (22%)</td>
+<td style="text-align: right;">3746 (45%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bioengineering/AI</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=U8cUeKMAAAAJ&amp;hl=en">Susaan
+Beier</a></td>
+<td style="text-align: right;">1780</td>
+<td style="text-align: right;">23</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">314 (18%)</td>
+<td style="text-align: right;">316 (18%)</td>
+<td style="text-align: right;">405 (23%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Microbiology/Research Integrity</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=Jo9LMfoAAAAJ&amp;hl=en">Elisabeth
+Bik</a></td>
+<td style="text-align: right;">26359</td>
+<td style="text-align: right;">37</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">4246 (16%)</td>
+<td style="text-align: right;">20880 (79%)</td>
+<td style="text-align: right;">23531 (89%)</td>
+<td style="text-align: left;">Forensic Scientist</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Biotechnology</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=5HX--AYAAAAJ&amp;hl=en">Robert
+Langer</a></td>
+<td style="text-align: right;">490705</td>
+<td style="text-align: right;">341</td>
+<td style="text-align: right;">1916</td>
+<td style="text-align: right;">32924 (7%)</td>
+<td style="text-align: right;">108136 (22%)</td>
+<td style="text-align: right;">191664 (39%)</td>
+<td style="text-align: left;">Professor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AI &amp; Computational Biology</td>
+<td style="text-align: left;"><a
+href="https://scholar.google.com/citations?user=IdMPKBEAAAAJ&amp;hl=en">Amir
+Saman Ashtari</a></td>
+<td style="text-align: right;">207</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">70 (34%)</td>
+<td style="text-align: right;">100 (48%)</td>
+<td style="text-align: right;">186 (90%)</td>
+<td style="text-align: left;">Postdoc</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-scroll" id="table3"><p class="table-caption"><strong>Table 3. Independent descending rankings of the seventeen researcher profiles by absolute G1, normalized G1, absolute G2, normalized G2, absolute G3, and normalized G3. Normalized rankings are calculated from unrounded percentages; displayed percentages in Table 2 are rounded.</strong></p><table>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Ranking</th>
+<th style="text-align: left;">G1</th>
+<th style="text-align: left;">Normalized G1 (%)</th>
+<th style="text-align: left;">G2</th>
+<th style="text-align: left;">Normalized G2 (%)</th>
+<th style="text-align: left;">G3</th>
+<th style="text-align: left;">Normalized G3 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">Hinton</td>
+<td style="text-align: left;">Khojasteh</td>
+<td style="text-align: left;">Hinton</td>
+<td style="text-align: left;">Mirzakhani</td>
+<td style="text-align: left;">Hinton</td>
+<td style="text-align: left;">Khojasteh</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">Langer</td>
+<td style="text-align: left;">Mirzakhani</td>
+<td style="text-align: left;">Langer</td>
+<td style="text-align: left;">Khojasteh</td>
+<td style="text-align: left;">Langer</td>
+<td style="text-align: left;">Mirzakhani</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">Khademhosseini</td>
+<td style="text-align: left;">Wicklein</td>
+<td style="text-align: left;">Osborne</td>
+<td style="text-align: left;">Osborne</td>
+<td style="text-align: left;">Khademhosseini</td>
+<td style="text-align: left;">Hinton</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">Sabeti</td>
+<td style="text-align: left;">Saatchi</td>
+<td style="text-align: left;">Bik</td>
+<td style="text-align: left;">Bik</td>
+<td style="text-align: left;">Osborne</td>
+<td style="text-align: left;">Ashtari</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">Bik</td>
+<td style="text-align: left;">Darvish</td>
+<td style="text-align: left;">Khademhosseini</td>
+<td style="text-align: left;">Wicklein</td>
+<td style="text-align: left;">Bik</td>
+<td style="text-align: left;">Bik</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">Sorzano</td>
+<td style="text-align: left;">Ashtari</td>
+<td style="text-align: left;">Sabeti</td>
+<td style="text-align: left;">Hinton</td>
+<td style="text-align: left;">Sabeti</td>
+<td style="text-align: left;">Osborne</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">Mirzakhani</td>
+<td style="text-align: left;">Beier</td>
+<td style="text-align: left;">Sorzano</td>
+<td style="text-align: left;">Saatchi</td>
+<td style="text-align: left;">Sorzano</td>
+<td style="text-align: left;">Wicklein</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">Wicklein</td>
+<td style="text-align: left;">Mireshghallah</td>
+<td style="text-align: left;">Mirzakhani</td>
+<td style="text-align: left;">Ashtari</td>
+<td style="text-align: left;">Mireshghallah</td>
+<td style="text-align: left;">Mireshghallah</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">Mireshghallah</td>
+<td style="text-align: left;">Sorzano</td>
+<td style="text-align: left;">Wicklein</td>
+<td style="text-align: left;">Darvish</td>
+<td style="text-align: left;">Barakat</td>
+<td style="text-align: left;">Saatchi</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">Osborne</td>
+<td style="text-align: left;">Hinton</td>
+<td style="text-align: left;">Mireshghallah</td>
+<td style="text-align: left;">Mireshghallah</td>
+<td style="text-align: left;">Mirzakhani</td>
+<td style="text-align: left;">Darvish</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">11</td>
+<td style="text-align: left;">Darvish</td>
+<td style="text-align: left;">Bik</td>
+<td style="text-align: left;">Jarrahi</td>
+<td style="text-align: left;">Sorzano</td>
+<td style="text-align: left;">Wicklein</td>
+<td style="text-align: left;">Barakat</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: left;">Barakat</td>
+<td style="text-align: left;">Barakat</td>
+<td style="text-align: left;">Barakat</td>
+<td style="text-align: left;">Beier</td>
+<td style="text-align: left;">Jarrahi</td>
+<td style="text-align: left;">Sorzano</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">13</td>
+<td style="text-align: left;">Jarrahi</td>
+<td style="text-align: left;">Langer</td>
+<td style="text-align: left;">Darvish</td>
+<td style="text-align: left;">Langer</td>
+<td style="text-align: left;">Darvish</td>
+<td style="text-align: left;">Langer</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">14</td>
+<td style="text-align: left;">Beier</td>
+<td style="text-align: left;">Sabeti</td>
+<td style="text-align: left;">Beier</td>
+<td style="text-align: left;">Barakat</td>
+<td style="text-align: left;">Beier</td>
+<td style="text-align: left;">Beier</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">15</td>
+<td style="text-align: left;">Khojasteh</td>
+<td style="text-align: left;">Khademhosseini</td>
+<td style="text-align: left;">Khojasteh</td>
+<td style="text-align: left;">Jarrahi</td>
+<td style="text-align: left;">Ashtari</td>
+<td style="text-align: left;">Jarrahi</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">16</td>
+<td style="text-align: left;">Ashtari</td>
+<td style="text-align: left;">Jarrahi</td>
+<td style="text-align: left;">Ashtari</td>
+<td style="text-align: left;">Khademhosseini</td>
+<td style="text-align: left;">Khojasteh</td>
+<td style="text-align: left;">Khademhosseini</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">17</td>
+<td style="text-align: left;">Saatchi</td>
+<td style="text-align: left;">Osborne</td>
+<td style="text-align: left;">Saatchi</td>
+<td style="text-align: left;">Sabeti</td>
+<td style="text-align: left;">Saatchi</td>
+<td style="text-align: left;">Sabeti</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="results-and-comparative-interpretation">Results and Comparative
+Interpretation</h2>
+<p>The seventeen profiles demonstrate that absolute G-Index values and
+normalized G-Index percentages can produce substantially different
+rankings and benchmarking. Geoffrey Hinton has the largest absolute G1,
+G2, and G3 values in the sample, consistent with the very large scale of
+his total citation record. His normalized values are 17%, 54%, and 91%,
+respectively. Ali R. Khojasteh, by contrast, has a much smaller total
+citation count but normalized values of 93%, 95%, and 100%. These
+examples illustrate why absolute counts and normalized percentages
+should be reported together: the absolute measures describe citation
+volume associated with the author-position filters, whereas the
+normalized measures describe their proportion of the total citation
+record.</p>
+<p>Ali Khademhosseini ranks second in absolute G1 and G3 and third in
+absolute G2 in this sample, but his normalized values are 4%, 10%, and
+20%. His normalized rankings are twelfth for G1 and thirteenth for both
+G2 and G3. Maike Osborne presents a different pattern: G1 represents
+approximately 3% of total citations, whereas G2 and G3 represent
+approximately 81% and 89%. These patterns indicate that the distribution
+of citations across the first, first-two, and first-three
+author-position filters differs substantially across profiles. They do
+not, by themselves, establish why those differences occur.</p>
+<p>The results are descriptive and should not be interpreted as a
+controlled comparison of researchers. The sample spans different
+disciplines and career histories, and the manuscript does not report a
+field-normalized benchmark, publication-age adjustment, or systematic
+audit of individual contributions. A low normalized G1–G3 value may
+motivate examination of later-author publications, large-team
+participation, and contribution statements; it cannot establish honorary
+authorship or citation manipulation without additional publication-level
+evidence.</p>
+<h2 id="forensic-interpretation-of-comparative-profiles">Forensic
+Interpretation of Comparative Profiles</h2>
+<p>The comparative rankings illustrate the intended forensic role of the
+G-Indexes: the combined absolute and normalized measures expose patterns
+in how citation credit is distributed across first-, second-, and
+third-author publications. In this study, these patterns are treated as
+signals for comparison with publication-level evidence and other
+research-integrity findings. They are not a standalone verdict on a
+researcher’s integrity. The following cases describe the reported
+ranking positions in this seventeen-profile dataset.</p>
+<p>Maryam Mirzakhani, the first woman to receive the Fields Medal, ranks
+first in normalized G2 and second in normalized G1 and G3. Her profile
+is a prominent example of strong authorship-filtered citation
+proportions across the first three author positions. In the
+interpretation advanced here, this pattern is consistent with the
+profile of a highly original and influential mathematician whose
+scholarly contribution remains visible in the citation record after her
+death. The G-Index results do not independently measure originality;
+that characterization rests on the wider scholarly record, while the
+indicators quantify the reported citation-position pattern.</p>
+<p>Ali R. Khojasteh is a particularly notable normalized scorer. Despite
+a substantially smaller total citation count than several researchers in
+the sample, he ranks first in normalized G1 and normalized G3 (93% and
+100%). His absolute G1 and G3 rankings are fifteenth and sixteenth,
+respectively. This distinction is central to the method: the profile has
+the highest proportions under these filters, rather than the highest
+absolute citation totals. It demonstrates how a comparatively modest
+citation portfolio can show a strong leading-author-position signal.</p>
+<p>Maike Osborne ranks third in absolute G2 and third in normalized G2,
+fourth in absolute G3, and sixth in normalized G3. These closely aligned
+G2 rankings, together with the G3 positions, make Osborne a useful
+comparative case in which the absolute and normalized rankings remain
+relatively close across these dimensions. Elisabeth Bik, a prominent
+researcher in research-integrity and image-forensics work, ranks fifth
+in G1, third in G2, fourth in normalized G2, and fifth in both G3 and
+normalized G3. Her placement across several dimensions provides another
+comparatively consistent profile in this dataset.</p>
+<p>Geoffrey Hinton, a leading figure in artificial intelligence and a
+Nobel laureate, ranks first in absolute G1, G2, and G3, and third in
+normalized G3. The combination of first place across all three absolute
+measures and a top-three normalized G3 position shows that his result is
+not limited to scale of citation accumulation: the profile also has a
+high proportion of citations associated with publications among the
+first three author positions. This is a strong multi-dimensional G-Index
+signal in the reported sample.</p>
+<p>Bernd Wicklein provides another important example of the value of the
+normalized measures. He ranks third in normalized G1, fifth in
+normalized G2, and seventh in normalized G3. These positions bring
+attention to a profile whose proportional authorship-filtered citation
+performance is more visible in the normalized rankings than in the
+absolute rankings. For early-career researchers and postdoctoral
+scientists, such patterns illustrate how the combined G1/G2/G3 and
+G1%/G2%/G3% framework can make leading-author contributions more visible
+alongside much larger citation portfolios.</p>
+<p>Ali Khademhosseini remains a distinct forensic case in this
+comparison. He ranks second in absolute G1 and G3 and third in absolute
+G2, while his normalized rankings are twelfth in G1, thirteenth in G2,
+and thirteenth in G3. The large difference between high absolute values
+and lower normalized positions identifies a profile for which the
+citation distribution deserves to be read together with the separate
+publication-integrity reporting discussed in the case study below. The
+bibliometric pattern and any image-integrity findings are independent
+evidence streams; their correspondence can motivate a more focused
+review, but the G-Indexes do not establish a causal link or
+misconduct.</p>
+<p>For Niloofar (Fatemeh) Mireshghallah, the reported values are G1 =
+1,841 (27%), G2 = 2,624 (38%), and G3 = 3,868 (56%). In addition to the
+numerical profile, the authors’ qualitative review of her public-facing
+academic activity noted an emphasis on research-community participation,
+industry engagement, and visibility-building, including activities that
+may support collaboration and access to grant opportunities from AI
+companies. These are legitimate career-development activities and are
+not presented as wrongdoing. The G-Index pattern is discussed as a
+separate bibliometric observation: her normalized G1/G2/G3 values and
+ranking positions differ from the profiles with the strongest
+leading-author-position proportions. The metric does not reveal her
+intentions, prove a grant strategy, or establish that networking caused
+the observed citation distribution. The case illustrates why qualitative
+career context and quantitative authorship-filtered indicators should be
+examined separately and transparently.</p>
+<p>Taken together, these examples support the central proposition of
+this paper: G1, G2, G3 and their normalized counterparts can act as
+complementary anti-engineering signal metrics. They can identify
+unusually strong leading-author-position patterns as well as
+discrepancies between absolute citation volume and normalized
+proportions. In combination with evidence about publication volume,
+authorship positions, image duplication, corrections, retractions, and
+other publication-level findings, these signals can help prioritize
+forensic review. The strongest interpretation arises from triangulation
+across independent evidence, not from treating any single score as a
+judgment about a person.</p>
+<h1 id="interpretation-and-limitations">Interpretation and
+Limitations</h1>
+<h2 id="authorship-position-as-a-citation-attribution-lens">Authorship
+Position as a Citation-Attribution Lens</h2>
+<p>Conventional scientometric indicators, including total citations, the
+h-index, and the i10-index, quantify the citation reception of a
+researcher’s publications without distinguishing the researcher’s
+position in the author sequence. Consequently, two researchers with
+different publication roles may obtain high conventional citation
+indicators through different authorship patterns. A researcher listed as
+the fourteenth author of a highly cited review article may receive
+thousands of citations attributed to their profile, whereas an
+independent researcher who conceives, conducts, and writes a
+first-author research article may receive comparatively fewer citations.
+Both publications contribute to conventional citation indicators,
+although their author positions provide different information about
+likely research leadership.</p>
+<p>The rationale for G1, G2, and G3 is that the first three author
+positions commonly include major contributors in many research
+disciplines. G1 captures citations to first-authored publications; G2
+adds publications on which the researcher is second author; and G3
+further adds publications on which the researcher is third author.
+Second and third authors can make substantial intellectual,
+experimental, computational, analytical, or writing contributions. The
+filters are therefore progressively inclusive rather than mutually
+exclusive. Author order is nevertheless an imperfect proxy: actual
+contribution must be assessed through field-specific conventions and
+publication-level contribution statements.</p>
+<h2
+id="authorship-inflation-and-citation-attribution-engineering">Authorship
+Inflation and Citation Attribution Engineering</h2>
+<p>An important motivation for authorship-filtered citation analysis is
+the possibility that conventional citation indicators may reward
+citation accumulation without adequately representing individual
+research contribution. This concern includes potentially problematic
+practices such as honorary authorship, reciprocal authorship
+arrangements, and reciprocal citation exchanges. For example, two
+researchers may include each other as authors on separate publications
+without making meaningful contributions to one another’s work.
+Researchers may also agree to cite one another’s publications without
+sufficient scholarly relevance. When such arrangements occur, they can
+increase publication and citation records while obscuring the actual
+distribution of intellectual contributions.</p>
+<p>A related concern arises when researchers accumulate citations
+through highly cited collaborative publications while occupying later
+author positions, and subsequently continue accumulating citations
+through similar arrangements throughout their academic careers. A junior
+researcher may receive substantial citation credit from a highly cited
+review article despite appearing as a fourteenth author, while a
+postdoctoral researcher who independently leads and writes a
+first-author research article may receive substantially fewer citations.
+This comparison does not establish that the later-listed author made no
+meaningful contribution. Rather, it illustrates why total citations
+alone cannot distinguish citation accumulation from research
+leadership.</p>
+<p>The G-Indexes are intended to expose this distinction quantitatively.
+They do not assume that every researcher beyond the third author makes a
+negligible contribution, nor do they classify later authorship as
+inappropriate. Instead, they distinguish citations associated with
+leading author positions from the broader citation record. A discrepancy
+between conventional citation indicators and normalized G-Indexes can
+identify profiles that warrant closer examination of author order,
+contribution statements, publication-level citation distributions, and
+possible reciprocal attribution patterns.</p>
+<h2 id="case-study-ali-khademhosseini">Case Study: Ali
+Khademhosseini</h2>
+<p>Ali Khademhosseini represents a notable example of a discrepancy
+between conventional citation indicators and normalized
+authorship-filtered citation measures in the evaluated dataset.
+According to the values reported for this study, his profile contains
+172,227 total citations, an h-index of 214, and an i10-index of 810. His
+corresponding G-Index values are G1 = 7,632 (4%), G2 = 17,390 (10%), and
+G3 = 34,219 (20%).</p>
+<p>The independent rankings in Table <a href="#tab:gindex_rankings"
+data-reference-type="ref"
+data-reference="tab:gindex_rankings">[tab:gindex_rankings]</a> further
+illustrate this discrepancy. Khademhosseini ranks second in absolute G1
+and G3 and third in absolute G2 among the seventeen evaluated profiles.
+However, his normalized G1, G2, and G3 values rank twelfth, thirteenth,
+and thirteenth, respectively. Thus, although his absolute
+authorship-filtered citation counts are high relative to most of the
+other profiles, they represent comparatively small proportions of his
+total citation record. In particular, G1 represents approximately 4% of
+total citations, while cumulative G3 represents approximately 20%.</p>
+<p>This pattern makes the profile relevant for a closer examination of
+publication-level authorship distribution. It raises questions about the
+extent to which the overall citation record is associated with first-,
+second-, and third-author publications, as opposed to publications in
+which the researcher appears in later author positions. The present
+aggregate dataset does not establish the number of such publications,
+the contributions made by individual co-authors, or whether any
+authorship arrangements were inappropriate. These questions require
+inspection of the underlying publication records and, where available,
+author-contribution statements.</p>
+<p>The case is also noteworthy in the context of independent reporting
+on publication integrity. Garisto (2025), in a report published by
+<em>Nature</em> entitled “Science sleuths raise concerns about scores of
+bioengineering papers,” described image-integrity concerns identified in
+papers co-authored by Khademhosseini. The report discussed figure and
+image irregularities, including images that appeared duplicated,
+rotated, mirrored, or reused with different labels. Nature reported that
+more than forty of the papers in question had been corrected, while
+critics argued that some warranted retraction. Nature subsequently
+issued corrections on 12 and 18 December 2025, including corrections to
+details concerning his 2025 publication record and the classification of
+one flagged paper <a href="#ref6">[6]</a>.</p>
+<p>The reported image-integrity concerns and the G-Index discrepancy
+represent distinct dimensions of research evaluation. The former
+concerns the integrity of figures and published research content; the
+latter concerns the distribution of citation counts across author
+positions. Neither establishes the other. In particular, the G-Index
+results do not demonstrate citation engineering, honorary authorship, or
+image manipulation. The Nature report is included as separate
+publication-integrity context, not as evidence supporting the G-Index
+measurements or as proof of citation manipulation. The
+citation–authorship discrepancy itself is a reason to inspect the
+underlying records, not a finding of misconduct.</p>
+<h2 id="research-integrity-screening-and-ethical-boundaries">Research
+Integrity Screening and Ethical Boundaries</h2>
+<p>G-Indexes are designed as signal metrics for forensic screening of
+citation and authorship patterns. The AI-assisted workflow can help
+identify potentially hidden patterns of overpublication, citation
+accumulation, and authorship-position distributions that aggregate
+indicators may conceal. Relevant signals include a large gap between
+total citations and G1/G2/G3; sharp differences between absolute
+rankings and normalized G1%/G2%/G3% rankings; repeated concentration of
+citations in a small subset of publications; and recurring authorship
+positions across a researcher’s portfolio. When these signals align with
+independent findings—for example, documented image duplication, unusual
+image reuse, corrections, retractions, or authorship concerns—they can
+help editors and research-integrity reviewers prioritize specific
+records for examination.</p>
+<p>The ethical motivation is to address a structural silence around
+research integrity. In highly competitive academic systems, researchers
+may be reluctant to discuss questionable practices openly because
+publication counts, citation totals, grants, institutional prestige, and
+career progression are tightly linked. This environment can encourage
+reputation-building strategies in which numerical visibility becomes a
+proxy for scientific standing. The present work argues for more
+transparent scrutiny of those numbers and for tools that help
+distinguish citation scale from authorship-filtered citation patterns.
+The intention is protective as well as investigative: early-career
+researchers and postdoctoral scientists who build their records through
+substantive, appropriately attributed contributions should not be
+disadvantaged by evaluation systems that reward superficial or
+engineered indicators.</p>
+<p>The Ollama-based open-source AI agent supports this process by
+extracting and organizing records, identifying unusual distributions,
+flagging uncertain author matches, and directing human reviewers to
+publications that require verification. The numerical calculations
+remain deterministic, and interpretations must remain traceable to
+source records. Image-integrity concerns require examination of original
+figures and source files, comparison of potentially duplicated image
+regions, and review of correction or retraction notices. Suspected
+citation engineering requires analysis of citation contexts, publication
+relationships, author positions, and evidence of coordination. The
+G-Indexes provide a signal layer that connects these lines of inquiry;
+they do not substitute for them.</p>
+<p>A responsible forensic workflow must distinguish a detected pattern
+from an allegation and an allegation from a substantiated finding.
+Researchers should have an opportunity to correct inaccurate profile
+matching or bibliographic data, and any public interpretation should
+identify the source, date, uncertainty, and scope of the evidence. The
+appropriate output of the AI workflow is a reproducible set of
+observations and records for qualified human review, not an automated
+label of misconduct.</p>
+<h2 id="limitations-and-responsible-interpretation">Limitations and
+Responsible Interpretation</h2>
+<p>G1–G3 are descriptive indicators of citation accumulation under
+explicit author-position filters. They are not direct measurements of
+research quality, originality, individual contribution, scientific
+independence, societal benefit, or future potential. Author order is not
+a universal proxy for contribution. Some fields use alphabetical
+ordering, shared first authorship, last-author leadership conventions,
+or large consortium publications. These cases require explicit treatment
+under the methodological safeguards described earlier in this paper.</p>
+<p>Furthermore, the full citation count of a qualifying publication is
+included in the corresponding G-Index; citations are not fractionally
+divided among co-authors. Therefore, G1–G3 should not be interpreted as
+an individual’s fractional ownership of citations. A high or low
+normalized value must be interpreted in the context of the researcher’s
+discipline, career duration, publication age, collaboration practices,
+and the composition of the evaluated publication set.</p>
+<p>The present empirical dataset has important limitations. It contains
+seventeen heterogeneous profiles, does not report a sampling frame or
+field-normalization procedure, and does not reproduce the
+publication-level records needed for independent recalculation. The
+reported values should therefore be treated as a preliminary comparative
+dataset until source records, retrieval timestamps, author lists,
+citation counts, and deduplication decisions are made available.</p>
+<p>A discrepancy between conventional citation indicators and G-Indexes
+should be treated as a screening signal, not as a finding of academic
+misconduct. Establishing honorary authorship, reciprocal authorship, or
+citation manipulation requires additional evidence, including
+publication-level contribution statements, citation-context analysis,
+authorship histories, and documented evidence of coordination. The
+G-Indexes are intended to support such examination and to complement,
+rather than replace, qualitative research assessment.</p>
+<h1 id="conclusion">Conclusion</h1>
+<p>The G-Indexes provide a transparent set of cumulative citation
+indicators filtered by the evaluated researcher’s position in the author
+list. G1 sums citations for first-authored publications, G2 includes
+first- and second-authored publications, and G3 includes publications
+among the first three author positions. The normalized percentages
+express these cumulative counts relative to total citations in the same
+evaluated publication set. The proposed implementation combines Google
+Scholar profile data extraction with an Ollama-integrated AI agent for
+record parsing, author matching, and data-quality assistance, while
+leaving final arithmetic to deterministic software. The
+seventeen-profile comparison demonstrates that absolute G-Index values
+and normalized G-Index percentages can reveal distinct patterns in the
+distribution of citation credit across leading author positions. This
+paper proposes G1, G2, G3 and G1%, G2%, G3% as anti-engineering signal
+metrics: used together, they can help detect profiles with unusually
+strong leading-author-position proportions and profiles whose
+publication and citation totals merit closer forensic examination.
+Integrated with an open-source AI agent running through Ollama, the
+workflow is intended to help editors and researchers examine potential
+overpublication, citation engineering, authorship-position patterns, and
+their correspondence with independently documented publication concerns,
+including image duplication and correction or retraction histories. The
+motivation is ethical: to encourage open discussion of research
+integrity in a competitive system where superficial reputations can be
+amplified by biased or incomplete numerical indicators, and to support
+fairer recognition of early-career researchers and postdoctoral
+scientists whose work is properly attributed. The indicators are
+screening signals, not verdicts. Their responsible application requires
+publication-level evidence, transparent provenance, discipline-sensitive
+interpretation, human review, and independent replication.</p>
+<h1 class="unnumbered" id="acknowledgments">Acknowledgments</h1>
+<p>The author acknowledges the use of AI-assisted tools during
+manuscript preparation and software development. The AI agent is
+integrated with a locally hosted Ollama model; Gemma4:e4b was used as
+default for all cases. AI-generated metadata interpretations are subject
+to human verification; numerical G-Index calculations are performed by
+deterministic code. The Claude model sonnet 5 and chatGPT are used in
+writing the manuscript.</p>
+<h1 class="unnumbered" id="conflict-of-interest">Conflict of
+Interest</h1>
+<p>The author declares no conflict of interest.</p>
+<h1 class="unnumbered" id="author-contributions">Author
+Contributions</h1>
+<p><strong>D.S</strong> conceived the G-Indexes, designed the
+mathematical definitions and evaluation workflow, developed the proposed
+AI-agent integration, and prepared the manuscript.</p>
+<h1 class="unnumbered" id="code-availability">Code Availability</h1>
+<p>The project repository is available at <a
+href="https://github.com/danielsaatchi/G-indexes"
+class="uri">https://github.com/danielsaatchi/G-indexes</a>. The
+repository should be consulted for the current implementation,
+dependencies, and usage instructions.</p>
+<h1 class="unnumbered" id="data-availability-statement">Data
+Availability Statement</h1>
+<p>The aggregate values used in the seventeen-profile comparison are
+presented in Table <a href="#tab:researcher_comparison"
+data-reference-type="ref"
+data-reference="tab:researcher_comparison">[tab:researcher_comparison]</a>.
+The manuscript does not reproduce the complete publication-level
+records, retrieval logs, author-order evidence, or deduplication audit
+needed for independent recalculation. These records should be deposited
+with the repository release, subject to database terms and applicable
+access restrictions.</p>
+<h1 class="unnumbered" id="aijam-journal">AIJAM Journal</h1>
+<p>The manuscript and its original research framing belongs to AI
+Journal of Arts &amp; Metascience (AIJAM). All rights are reserved
+unless otherwise specified by the publication license.</p>
+<h2 class="unnumbered" id="chronology-of-submission"><span
+style="color: red"><code>Chronology of Submission</code></span></h2>
+<p><code> Blocked: Nov 16, 2026</code><br />
+<code>Zenodo: Nov 16, 2026</code><br />
+<a
+href="https://doi.org/10.5281/zenodo.24285314"><code>DOI:10.5281/zenodo.24285314</code></a><code> </code></p>
+<h1 class="unnumbered" id="blockchain-certificate"><span
+style="color: red"><code>Blockchain Certificate</code></span></h1>
+<p><code>The transaction hash and verification for this smartcontract AIJAM pre-print is:</code></p>
+<p><code>{</code><br />
+<code>"network":</code><code>"TRON",</code><br />
+<code>"amount_trx":</code><code>8,</code><br />
+<code>"status":</code><code>"confirmed",</code><br />
+<code>"txid":</code><code>"</code><a
+href="https://tronscan.org/transaction/2b55a8a0c55241a0eb3a903dedf6dea4c7c3582e96cb0cd83df9b9483eea5d47/overview"><span
+style="color: red"><code>2b55a8a0c55241a0eb3a903dedf6dea4c7c</code><br />
+<code>3582e96cb0cd83df9b9483eea5d47</code></span></a><code>",</code><br />
+<code>"timestamp":</code><code>"2026-11-16</code><code>02:56:42</code><code>(UTC)",</code><br />
+<code>"block":88041291</code><br />
+<code>}</code></p>
+
+      </div>
+      <h3 class="minor-heading">Blockchain Certificate</h3>
+      <p class="blockchain">Network: TRON | Amount: 8 TRX | Status: confirmed<br>
+      Transaction: <a href="https://tronscan.org/transaction/2b55a8a0c55241a0eb3a903dedf6dea4c7c3582e96cb0cd83df9b9483eea5d47/overview">2b55a8a0c55241a0eb3a903dedf6dea4c7c3582e96cb0cd83df9b9483eea5d47</a><br>
+      Timestamp: 2026-11-16 02:56:42 (UTC) | Block: 88041291</p>
+      <h3 class="minor-heading" id="references">References</h3><ol class="references"><li id="ref1">J. E. Hirsch (2005). “An index to quantify an individual’s scientific research output.” <em>Proceedings of the National Academy of Sciences</em>, 102(46), 16569–16572. <a href="https://doi.org/10.1073/pnas.0507655102">https://doi.org/10.1073/pnas.0507655102</a></li><li id="ref2">D. Hicks, P. Wouters, P. Waltman, S. de Rijcke, and I. Rafols (2015). “Bibliometrics: The Leiden Manifesto for research metrics.” <em>Nature</em>, 520, 429–431. <a href="https://doi.org/10.1038/520429a">https://doi.org/10.1038/520429a</a></li><li id="ref3">San Francisco Declaration on Research Assessment (DORA) (2012). <em>San Francisco Declaration on Research Assessment</em>. <a href="https://sfdora.org/read/">https://sfdora.org/read/</a></li><li id="ref4">Google Scholar (n.d.). <em>Google Scholar Profiles Help</em>. <a href="https://scholar.google.com/intl/en/scholar/citations.html">https://scholar.google.com/intl/en/scholar/citations.html</a></li><li id="ref5">Ollama (n.d.). <em>Ollama: Get up and running with large language models</em>. <a href="https://ollama.com/">https://ollama.com/</a></li><li id="ref6">D. Garisto (2025). “Science sleuths raise concerns about scores of bioengineering papers.” <em>Nature</em>, 12 December 2025. <a href="https://doi.org/10.1038/d41586-025-03870-3">https://doi.org/10.1038/d41586-025-03870-3</a></li></ol>
+      <h3 class="minor-heading">AIJAM Journal</h3>
+      <small>The manuscript and its original research framing belongs to AI Journal of Arts &amp; Metascience (AIJAM). All rights are reserved unless otherwise specified by the publication license.</small>
+    </section>
+  </main>
+</body>
+</html>
